@@ -1,0 +1,23 @@
+{{ define "main" }}
+<div class="page-stack home-layout-shell">
+  {{ if not .IsHome }}<header class="page-header"><h1>{{ .Title }}</h1>{{ with .Description }}<p>{{ . }}</p>{{ end }}</header>{{ end }}
+  {{ $pages := .RegularPages }}
+  {{ if .IsHome }}{{ $pages = where site.RegularPages "Section" "posts" }}{{ end }}
+  {{ $pager := .Paginate $pages }}
+  <section class="home-feed-section" aria-label="文章列表">
+    <div class="post-list post-list-home">{{ range $pager.Pages }}{{ partial "front-post.html" . }}{{ else }}<p>还没有已发布的文章。</p>{{ end }}</div>
+    {{ if gt $pager.TotalPages 1 }}
+    <div class="article-pagination home-pagination">
+      <nav class="front-pagination" aria-label="分页导航">
+        {{ with $pager.Prev }}<a class="front-pagination-button front-pagination-arrow" href="{{ .URL }}" aria-label="上一页">‹</a>{{ else }}<button type="button" class="front-pagination-button front-pagination-arrow" disabled aria-label="上一页">‹</button>{{ end }}
+        <div class="front-pagination-pages">
+          {{ range $pager.Pagers }}<a class="front-pagination-button front-pagination-page{{ if eq .PageNumber $pager.PageNumber }} is-active{{ end }}" href="{{ .URL }}" aria-label="第 {{ .PageNumber }} 页" {{ if eq .PageNumber $pager.PageNumber }}aria-current="page"{{ end }}>{{ .PageNumber }}</a>{{ end }}
+        </div>
+        {{ with $pager.Next }}<a class="front-pagination-button front-pagination-arrow" href="{{ .URL }}" aria-label="下一页">›</a>{{ else }}<button type="button" class="front-pagination-button front-pagination-arrow" disabled aria-label="下一页">›</button>{{ end }}
+      </nav>
+    </div>
+    {{ end }}
+  </section>
+</div>
+{{ end }}
+

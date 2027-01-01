@@ -1,0 +1,14 @@
+{{- $headings := findRESubmatch `(?is)<h([1-6])\s+[^>]*\bid="([^"]+)"[^>]*>(.*?)</h[1-6]>` .Content -}}
+{{- with $headings }}
+<aside class="article-toc-card article-reading-toc article-reading-toc--article">
+  <div class="article-reading-aside-copy">
+    <p class="section-kicker">On This Page</p>
+    <h2 class="article-toc-title">目录</h2>
+  </div>
+  <nav class="article-toc-list" aria-label="文章目录">
+    {{- range . }}
+    <a class="article-toc-link" data-level="{{ index . 1 }}" href="#{{ index . 2 }}">{{ index . 3 | plainify | htmlUnescape }}</a>
+    {{- end }}
+  </nav>
+</aside>
+{{- end }}

@@ -1,0 +1,32 @@
+{{ define "main" }}
+<div class="page-stack article-reading-shell{{ if eq .RelPermalink ( "about/" | relURL ) }} about-page-shell{{ end }}">
+  {{ if eq .Section "posts" }}
+  <header class="article-reading-head">
+    <div class="article-list-meta article-reading-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006/01/02" }}</time>
+      {{ with .GetTerms "categories" }}{{ with index . 0 }}<a class="article-reading-meta-link" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ else }}<span>未分类</span>{{ end }}
+      <span>{{ lang.FormatNumber 0 (.Params.original_word_count | default .WordCount) }} 字</span>
+      {{ with .Params.source_updated_at }}<span>更新于 <time datetime="{{ . }}">{{ (time.AsTime .).Format "2006/01/02 15:04" }}</time></span>{{ end }}
+    </div>
+    <h1 class="article-detail-title article-reading-title">{{ .Title }}</h1>
+    {{ with .Description }}<p class="article-detail-summary article-reading-summary">{{ . }}</p>{{ end }}
+    {{ with .GetTerms "tags" }}<div class="home-tag-list article-reading-tags">{{ range . }}<a class="sidebar-tag-cloud-link post-list-tag-link article-reading-tag-link" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</div>{{ end }}
+  </header>
+  {{ else if ne .RelPermalink ("about/" | relURL) }}<h1 class="article-detail-title article-reading-title">{{ .Title }}</h1>{{ end }}
+  <div class="article-detail-grid article-reading-grid">
+    <article class="article-detail-main article-reading-main">
+      {{ partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" ((.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false)) }}
+      <div class="article-detail-body article-reading-body">
+        <div class="article-markdown article-reading-content">{{ partial "anchored_headings.html" .Content }}</div>
+      </div>
+      {{ if and (eq .Section "posts") (.Param "ShowPostNavLinks") }}{{ partial "reading-navigation.html" . }}{{ end }}
+    </article>
+    {{ if .Param "ShowToc" }}{{ partial "reading-toc.html" . }}{{ end }}
+  </div>
+  <a href="#top" class="reading-progress-dock" data-visible="false" aria-label="回到顶部">
+    <span class="reading-progress-dock-icon" aria-hidden="true">↑</span>
+    <span class="reading-progress-dock-value" aria-hidden="true">0%</span>
+  </a>
+</div>
+{{ end }}
+

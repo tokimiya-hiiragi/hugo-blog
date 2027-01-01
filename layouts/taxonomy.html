@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="page-stack">
+  <header class="public-page-head"><h1 class="page-title">{{ if eq .Data.Plural "tags" }}标签{{ else }}分类{{ end }}</h1></header>
+  <div class="taxonomy-directory-list">
+    {{ range .Data.Terms.Alphabetical }}
+    <article class="taxonomy-directory-item">
+      <div class="taxonomy-directory-main">
+        <h2 class="taxonomy-directory-title"><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a></h2>
+        <p class="taxonomy-directory-copy">{{ .Count }} 篇文章{{ with .Page.Description }} · {{ . }}{{ end }}</p>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
+

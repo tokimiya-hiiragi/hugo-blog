@@ -1,0 +1,47 @@
+<aside class="front-sidebar" id="front-sidebar">
+  <button type="button" class="front-sidebar-toggle" aria-label="收起侧边栏" aria-expanded="true" aria-controls="sidebar-content">
+    <span class="front-sidebar-toggle-icon" aria-hidden="true">
+      <svg class="sidebar-icon-expanded" viewBox="0 0 1024 1024" fill="currentColor" focusable="false">
+        <path d="M128 192h768v128H128zm0 256h512v128H128zm0 256h768v128H128zm576-352 192 160-192 128z"/>
+      </svg>
+      <svg class="sidebar-icon-collapsed" viewBox="0 0 1024 1024" fill="currentColor" focusable="false">
+        <path d="M896 192H128v128h768zm0 256H384v128h512zm0 256H128v128h768zM320 384 128 512l192 128z"/>
+      </svg>
+    </span>
+  </button>
+  <div class="front-sidebar-inner" id="sidebar-content">
+    <section class="sidebar-group sidebar-overview">
+      <a class="sidebar-logo-link" href="{{ "" | relURL }}" aria-label="{{ site.Title }}"><img class="sidebar-logo-image" src="{{ "uploads/2026/04/7d7984d1f7ce3047-7cb1e423.png" | relURL }}" alt=""></a>
+      <h2 class="sidebar-overview-title">{{ site.Title }}</h2>
+      <p class="sidebar-overview-copy">{{ site.Params.homeInfoParams.Content }}</p>
+      <div class="sidebar-overview-meta">
+        <span>{{ len site.Taxonomies.categories }} 个分类</span>
+        <span>{{ len site.Taxonomies.tags }} 个标签</span>
+        <span>{{ len (where site.RegularPages "Section" "posts") }} 篇文章</span>
+      </div>
+    </section>
+    <section class="sidebar-group">
+      <div class="sidebar-group-head"><h2>分类</h2><a class="sidebar-group-entry" href="{{ "categories/" | relURL }}">全部</a></div>
+      <nav class="sidebar-list" aria-label="分类">
+        {{ range site.Taxonomies.categories.ByCount }}
+        <a class="sidebar-link" href="{{ .Page.RelPermalink }}"><span class="sidebar-link-label">{{ .Page.LinkTitle }}</span><span class="sidebar-link-meta">{{ .Count }}</span></a>
+        {{ end }}
+      </nav>
+    </section>
+    <section class="sidebar-group">
+      <div class="sidebar-group-head"><h2>标签</h2><a class="sidebar-group-entry" href="{{ "tags/" | relURL }}">全部</a></div>
+      <div class="sidebar-tag-cloud">
+        {{ range site.Taxonomies.tags.ByCount }}<a class="sidebar-tag-cloud-link" href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}</a>{{ end }}
+      </div>
+    </section>
+    <section class="sidebar-group">
+      <div class="sidebar-group-head"><h2>归档</h2><a class="sidebar-group-entry" href="{{ "archive/" | relURL }}">归档页</a></div>
+      <nav class="sidebar-list sidebar-list-archive" aria-label="归档">
+        {{ range first 5 ((where site.RegularPages "Section" "posts").ByDate.Reverse.GroupByDate "2006") }}
+        <a class="sidebar-link" href="{{ "archive/" | relURL }}#archive-{{ .Key }}"><span class="sidebar-link-label">{{ .Key }} 年</span><span class="sidebar-link-meta">{{ len .Pages }}</span></a>
+        {{ end }}
+      </nav>
+    </section>
+  </div>
+</aside>
+

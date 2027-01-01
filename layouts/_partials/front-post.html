@@ -1,0 +1,19 @@
+<article class="post-list-item">
+  <div class="post-list-item-main">
+    <div class="article-list-meta post-list-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006/01/02" }}</time>
+      <span class="home-meta-category">{{ with .GetTerms "categories" }}{{ (index . 0).LinkTitle }}{{ else }}未分类{{ end }}</span>
+      <span>{{ lang.FormatNumber 0 (.Params.original_word_count | default .WordCount) }} 字</span>
+    </div>
+    <div class="post-list-title-row">
+      <h2 class="post-list-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ if eq .Weight 1 }}<span class="post-pinned">置顶</span>{{ end }}
+    </div>
+    <p class="post-list-summary">{{ .Description | default "这篇文章暂时还没有摘要。" }}</p>
+    {{ with .GetTerms "tags" }}
+    <div class="home-tag-list post-list-tags">{{ range . }}<a class="sidebar-tag-cloud-link post-list-tag-link" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</div>
+    {{ end }}
+    <div class="post-list-footer"><a class="post-read-link" href="{{ .RelPermalink }}">阅读全文</a></div>
+  </div>
+</article>
+

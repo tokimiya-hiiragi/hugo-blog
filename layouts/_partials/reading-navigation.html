@@ -1,0 +1,21 @@
+{{- $articles := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+{{- $previous := $articles.Next . -}}
+{{- $next := $articles.Prev . -}}
+{{- if or $previous $next }}
+<footer class="article-detail-footer article-reading-footer">
+  <nav class="article-detail-nav article-reading-nav" aria-label="相邻文章">
+    {{- with $previous }}
+    <a class="surface card article-detail-nav-card article-reading-nav-card" href="{{ .RelPermalink }}" rel="prev" aria-label="上一篇：{{ .Title }}">
+      <span class="el-icon reading-nav-arrow is-left" aria-hidden="true"></span>
+      <strong>{{ .Title }}</strong>
+    </a>
+    {{- end }}
+    {{- with $next }}
+    <a class="surface card article-detail-nav-card article-reading-nav-card" href="{{ .RelPermalink }}" rel="next" aria-label="下一篇：{{ .Title }}">
+      <strong>{{ .Title }}</strong>
+      <span class="el-icon reading-nav-arrow" aria-hidden="true"></span>
+    </a>
+    {{- end }}
+  </nav>
+</footer>
+{{- end }}

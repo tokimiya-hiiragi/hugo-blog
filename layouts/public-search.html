@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="page-stack search-page-shell">
+  <section class="search-layout">
+    <div class="search-main-column">
+      <section class="public-page-head search-form-card">
+        <div><p class="eyebrow">Search</p><h1 class="page-title">搜索</h1></div>
+        <form class="search-entry search-entry-page" action="{{ "search/" | relURL }}">
+          <input id="public-search" name="q" type="search" placeholder="搜索文章…" aria-label="搜索文章" autocomplete="off">
+          <button type="submit">搜索</button>
+        </form>
+        <p class="article-list-meta" id="public-search-status" role="status"></p>
+      </section>
+      <div class="search-result-list" id="public-results"></div>
+    </div>
+  </section>
+</div>
+{{ with resources.Get "js/public-search.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" data-index="{{ "index.json" | relURL }}"></script>{{ end }}
+{{ end }}
+

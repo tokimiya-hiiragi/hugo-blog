@@ -1,0 +1,10 @@
+public/
+migration-backup/
+visual-comparison/
+resources/_gen/
+.hugo_build.lock
+node_modules/
+.wrangler/
+.dev.vars
+.env
+

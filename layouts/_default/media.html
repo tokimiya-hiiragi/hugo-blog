@@ -1,0 +1,22 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<div id="media-filters">
+  <button data-media="all" aria-pressed="true">全部剪贴</button>
+  <button data-media="book" aria-pressed="false">书籍</button>
+  <button data-media="film" aria-pressed="false">电影</button>
+  <button data-media="music" aria-pressed="false">唱片</button>
+</div>
+<div class="media-grid">
+  {{ range hugo.Data.media }}
+  <article class="scrap" data-kind="{{ .kind }}">
+    <div class="poster">
+      {{ with .cover }}<img src="{{ . | relURL }}" alt="" loading="lazy">{{ end }}
+      <span class="status">{{ .status }}</span>
+    </div>
+    <h2>{{ .title }}</h2>
+    <p class="rating" aria-label="{{ .rating }} 星">{{ strings.Repeat .rating "★" }}{{ strings.Repeat (sub 5 .rating) "☆" }}</p>
+    <p>{{ .note }}</p>
+  </article>
+  {{ end }}
+</div>
+{{ end }}

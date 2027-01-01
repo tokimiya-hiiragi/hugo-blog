@@ -1,0 +1,45 @@
+﻿baseURL = 'https://example.org/'
+locale = 'zh-CN'
+defaultContentLanguage = 'zh-cn'
+hasCJKLanguage = true
+title = '時宮柊'
+theme = 'PaperMod'
+[outputs]
+home = ['HTML', 'RSS', 'JSON']
+[pagination]
+pagerSize = 5
+[params]
+defaultTheme = 'light'
+ShowReadingTime = true
+ShowWordCount = true
+ShowPostNavLinks = true
+mainSections = ['posts']
+DateFormat = '2006.01.02'
+[params.homeInfoParams]
+Title = 'Raining in the Dream'
+Content = 'To say goodbye is to die a little.'
+[params.search]
+fields = ['title', 'description', 'content', 'tags']
+[[menu.main]]
+name = '首页'
+pageRef = '/'
+weight = 10
+[[menu.main]]
+name = '归档'
+pageRef = '/archives'
+weight = 20
+[[menu.main]]
+name = '搜索'
+pageRef = '/search'
+weight = 30
+[[menu.main]]
+name = '标签'
+pageRef = '/tags'
+weight = 40
+[[menu.main]]
+name = '关于'
+pageRef = '/about'
+weight = 50
+[markup.goldmark.renderer]
+unsafe = false
+hardWraps = true

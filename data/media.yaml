@@ -1,0 +1,16 @@
+- title: 阅读手记
+  kind: book
+  status: 已读
+  rating: 5
+  note: 给书页之间的空白留一点时间。
+- title: 周末放映
+  kind: film
+  status: 已看
+  rating: 4
+  note: 记住了片尾那一段蓝色的光。
+- title: 雨天唱片
+  kind: music
+  status: 在听
+  rating: 4
+  note: 适合整理桌面时循环播放。
+
