@@ -138,7 +138,6 @@
 .post-pinned { color: var(--accent); border: 1px solid var(--front-rule); border-radius: .3rem; padding: 0 .45em; font-size: .75rem; }
 .article-pagination { justify-content: start; }
 .article-pagination a[aria-current="page"] { color: var(--accent-strong); font-weight: 700; }
-.archive-timeline-group + .archive-timeline-group { margin-top: 1rem; }
 .post-tags a, .terms-tags a, .paginav, #searchInput, #searchResults li, .toc {
   background: var(--panel);
   color: var(--text);
