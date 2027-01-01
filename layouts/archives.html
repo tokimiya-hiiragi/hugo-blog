@@ -12,9 +12,9 @@
         <header class="archive-timeline-head"><div><p class="section-kicker">Archive</p><h2 class="archive-timeline-title">{{ .Key }}</h2></div><span class="archive-timeline-count">{{ len .Pages }} 篇</span></header>
         <div class="archive-list">
           {{ range .Pages }}<article class="archive-item"><time class="archive-item-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01/02" }}</time><div class="archive-item-copy"><h3 class="archive-item-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3></div></article>{{ end }}
+        </div>
       </section>
       {{ end }}
-    </div>
     {{ end }}
   </div>
 </div>
