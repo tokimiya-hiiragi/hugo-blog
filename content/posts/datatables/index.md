@@ -22,7 +22,7 @@
 网上搜了一下就决定使用[Datatables](http://datatables.club/ "Datatables中文官网")作为轮子。
 根据官网教程配置了表格生成，没问题。*But！在添加了序列号后问题来了。* 在一些表头不长的表格中显示是没有问题的，但在一些表头过长需要滚动时，序列号列不知为什么会发生列偏移的情况……bug样式如下图（因为项目无法截图就使用画图示意）。
 
-![datatable-bug.png](/uploads/2026/04/datatable-bug-6f998fd8.png)
+![datatable-bug.png](datatable-bug-6f998fd8.png)
 
 
 # 解决方法

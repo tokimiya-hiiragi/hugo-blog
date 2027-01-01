@@ -1,6 +1,19 @@
 <!doctype html>
 <html lang="{{ site.Language.Locale }}" data-theme="{{ site.Params.defaultTheme }}">
-<head>{{ partial "head.html" . }}</head>
+<head>
+  {{- $head := partial "head.html" . -}}
+  {{- if and .IsPage (eq .Section "posts") -}}
+    {{- $category := "未分类" -}}
+    {{- with .GetTerms "categories" -}}
+      {{- $category = (index . 0).LinkTitle -}}
+    {{- end -}}
+    {{- $title := printf "<title>%s</title>" (printf "%s | %s" $category .Title | transform.HTMLEscape) -}}
+    {{- range findRE "<title>[^<]*</title>" $head 1 -}}
+      {{- $head = replace $head . $title 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $head | safeHTML -}}
+</head>
 <body id="top">
 <div class="app-shell front-app-shell">
   <header class="site-header">
