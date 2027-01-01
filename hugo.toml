@@ -13,6 +13,7 @@ defaultTheme = 'light'
 ShowReadingTime = true
 ShowWordCount = true
 ShowPostNavLinks = true
+disableScrollToTop = true
 mainSections = ['posts']
 DateFormat = '2006.01.02'
 [params.homeInfoParams]
