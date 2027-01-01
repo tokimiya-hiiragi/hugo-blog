@@ -34,7 +34,9 @@ jobs:
       - name: Build site
         env:
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
-        run: '"$RUNNER_TEMP/hugo" --panicOnWarning --baseURL "${PAGES_BASE_URL%/}/"'
+        run: |
+          site_url="${PAGES_BASE_URL%/}"
+          "$RUNNER_TEMP/hugo" --panicOnWarning --baseURL "https://${site_url#*://}/"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
