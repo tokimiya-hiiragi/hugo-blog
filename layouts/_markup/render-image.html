@@ -1,0 +1,41 @@
+{{- $u := urls.Parse .Destination -}}
+{{- $src := $u.String -}}
+{{- $defaults := dict "decoding" "async" -}}
+{{- if not $u.IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path }}
+  {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+    {{- $src = .RelPermalink -}}
+    {{- with $u.RawQuery -}}
+      {{- $src = printf "%s?%s" $src . -}}
+    {{- end -}}
+    {{- with $u.Fragment -}}
+      {{- $src = printf "%s#%s" $src . -}}
+    {{- end -}}
+    {{- /* intrinsic size reserves space and avoids layout shift, unless the author sized the image */ -}}
+    {{- $processableFormats := (slice "jpg" "jpeg" "png" "tif" "bmp" "gif" "webp") -}}
+    {{- if and (in $processableFormats .MediaType.SubType) (not (or $.Attributes.width $.Attributes.height)) -}}
+      {{- $defaults = merge $defaults (dict "width" (string .Width) "height" (string .Height)) -}}
+      {{- if and (gt .Width 768) (in (slice "jpg" "jpeg" "png" "webp") .MediaType.SubType) (not (or $u.RawQuery $u.Fragment $.Attributes.srcset)) -}}
+        {{- $original := . -}}
+        {{- $candidates := slice -}}
+        {{- range slice 480 768 1200 -}}
+          {{- if lt . $original.Width -}}
+            {{- $thumbnail := $original.Resize (printf "%dx webp q80" .) -}}
+            {{- $candidates = $candidates | append (printf "%s %dw" $thumbnail.RelPermalink $thumbnail.Width) -}}
+            {{- if eq . 768 -}}{{- $src = $thumbnail.RelPermalink -}}{{- end -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $candidates = $candidates | append (printf "%s %dw" $original.RelPermalink $original.Width) -}}
+        {{- $defaults = merge $defaults (dict "srcset" (delimit $candidates ", ") "sizes" "(max-width: 767px) calc(100vw - 3rem), (max-width: 1199px) calc(100vw - 5rem), 46rem") -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $attributes := merge $defaults (merge .Attributes (dict "alt" .Text "src" $src "title" (.Title | transform.HTMLEscape) "loading" "lazy")) -}}
+<img
+  {{- range $k, $v := $attributes -}}
+    {{- if $v -}}
+      {{- printf " %s=%q" $k $v | safeHTMLAttr -}}
+    {{- end -}}
+  {{- end -}}>
+{{- /**/ -}}
